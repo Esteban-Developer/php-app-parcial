@@ -1,8 +1,28 @@
 version: '3.8'
+
 services:
+  # 🚀 Jenkins corriendo en contenedor
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: jenkins2
+    user: root
+    ports:
+      - "8081:8080"    # Jenkins en localhost:8081
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock  # Permite a Jenkins usar Docker del host
+    restart: always
+
+  # 🧱 Aplicación PHP con Apache
   php-app:
     build: .
     container_name: php-app
     ports:
       - "8080:80"
     restart: always
+    depends_on:
+      - jenkins
+
+volumes:
+  jenkins_home:
