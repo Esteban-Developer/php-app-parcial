@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_CREDENTIALS = credentials('dockerhub')  // ID del credential en Jenkins
-        IMAGE_NAME = 'esteban889/php-app-parcial'          // Tu usuario de DockerHub
+        DOCKERHUB_CREDENTIALS = credentials('dockerhub')
+        IMAGE_NAME = 'esteban889/php-app-parcial'
     }
 
     stages {
@@ -33,8 +33,13 @@ pipeline {
 
         stage('Desplegar contenedor') {
             steps {
-                sh 'docker rm -f php-app || true'
-                sh 'docker run -d --name php-app -p 8080:80 $IMAGE_NAME:latest'
+                sh '''
+                    # Eliminar cualquier contenedor anterior
+                    docker rm -f php-app || true
+
+                    # Desplegar en otro puerto (por ejemplo 8085)
+                    docker run -d --name php-app -p 8085:80 $IMAGE_NAME:latest
+                '''
             }
         }
     }
