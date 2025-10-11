@@ -3,13 +3,13 @@ pipeline {
 
     environment {
         DOCKERHUB_CREDENTIALS = credentials('dockerhub')  // ID del credential en Jenkins
-        IMAGE_NAME = 'esteban889/php-app-parcial'              // Cambia por tu usuario de DockerHub
+        IMAGE_NAME = 'esteban889/php-app-parcial'          // Tu usuario de DockerHub
     }
 
     stages {
         stage('Clonar repositorio') {
             steps {
-                git 'https://github.com/Esteban-Developer/php-app-parcial.git' // Cambia por tu repo
+                git branch: 'main', url: 'https://github.com/Esteban-Developer/php-app-parcial.git'
             }
         }
 
